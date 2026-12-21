@@ -1,0 +1,28 @@
+name: Report broken endpoint
+description: A dataset link/endpoint stopped working (IMD changes portals silently)
+title: "[broken] "
+labels: ["bug"]
+body:
+  - type: input
+    id: dataset
+    attributes:
+      label: Dataset + URL
+    validations:
+      required: true
+  - type: dropdown
+    id: errortype
+    attributes:
+      label: What happened
+      options:
+        - HTTP 404 / 410 (gone)
+        - Redirect to new portal (give new URL if known)
+        - New login/registration wall
+        - Connection reset / timeout (say if intermittent)
+        - Form changed (POST params or file format)
+        - HTTP 403 (bot-filter; note your network type)
+  - type: textarea
+    id: details
+    attributes:
+      label: Details + date
+    validations:
+      required: true

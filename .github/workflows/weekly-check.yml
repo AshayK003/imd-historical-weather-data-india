@@ -1,0 +1,31 @@
+name: Weekly endpoint check
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"  # Mondays 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Probe dataset endpoints
+        run: python scripts/check_datasets.py --update || echo "::warning::Some endpoints reported problems; committing fresh statuses"
+      - name: Commit refreshed statuses (if changed)
+        run: |
+          if git diff --quiet; then
+            echo "No drift this week."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/datasets.json
+          git commit -m "chore: weekly endpoint status refresh [skip ci]"
+          git push
