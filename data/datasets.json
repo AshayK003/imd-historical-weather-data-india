@@ -1,5 +1,5 @@
 {
-  "verified_on": "2026-12-21",
+  "verified_on": "2026-12-28",
   "note": "status: http-200 = landing/form page responded 200 (IMD endpoints); byte-exact download verification for gridded products in docs/VERIFICATION_LOG.md (2026-12-21). access: open / free-account / registration / key.",
   "datasets": [
     {
@@ -17,7 +17,7 @@
       "best_for": "Long daily rainfall series, trend/monsoon studies, basin averages (Rajeev et al. gridded product)",
       "caveats": "Server drops connections intermittently \u2014 retry logic essential. Rectangular grid includes ocean/neighbouring-country cells (fill values).",
       "status": "http-200",
-      "last_checked": "2026-12-21"
+      "last_checked": "2026-12-28"
     },
     {
       "name": "IMD gridded daily maximum temperature (1\u00b0)",
@@ -34,7 +34,7 @@
       "best_for": "Heatwave/extreme-temperature studies, agri-climate indices at 1\u00b0 smoothing",
       "caveats": "Coarse 1\u00b0 grid; 63% of cells are fill (ocean/outside-network) in 2024 file \u2014 mask before analysis.",
       "status": "http-200",
-      "last_checked": "2026-12-21"
+      "last_checked": "2026-12-28"
     },
     {
       "name": "IMD gridded daily minimum temperature (1\u00b0)",
@@ -51,7 +51,7 @@
       "best_for": "Cold-wave/frost studies, diurnal range with Tmax",
       "caveats": "Same coarse grid + fill fraction caveats as Tmax.",
       "status": "http-200",
-      "last_checked": "2026-12-21"
+      "last_checked": "2026-12-28"
     },
     {
       "name": "IMD station / surface observations (National Data Centre)",
@@ -66,7 +66,7 @@
       "best_for": "Exact station series when gridded interpolation won't do; homogenisation studies",
       "caveats": "Access route and pricing follow IMD's data policy at time of request \u2014 confirm before building a pipeline on it.",
       "status": "reset-here",
-      "last_checked": "2026-12-21"
+      "last_checked": "2026-12-28"
     },
     {
       "name": "ERA5 reanalysis (Copernicus CDS)",
@@ -81,7 +81,7 @@
       "best_for": "Dynamically consistent multi-variable fields; model-evaluation and downscaling work across variables",
       "caveats": "Reanalysis \u2260 observations (biased in extremes/orography); CDS queueing for large requests. Not IMD data.",
       "status": "http-200",
-      "last_checked": "2026-12-21"
+      "last_checked": "2026-12-28"
     },
     {
       "name": "CHIRPS v2 rainfall (UCSB Climate Hazards Group)",
@@ -96,7 +96,7 @@
       "best_for": "High-resolution satellite-gauge rainfall where IMD grid is too coarse or for cross-validation",
       "caveats": "Satellite blend \u2014 validate against IMD gauges for extremes; not an IMD product.",
       "status": "http-200",
-      "last_checked": "2026-12-21"
+      "last_checked": "2026-12-28"
     },
     {
       "name": "Open-Meteo historical weather API",
@@ -111,7 +111,7 @@
       "best_for": "Quick point time-series for dashboards/prototypes without file handling",
       "caveats": "Model/reanalysis values at a point, not station observations.",
       "status": "http-200",
-      "last_checked": "2026-12-21"
+      "last_checked": "2026-12-28"
     },
     {
       "name": "IMD district/subdivision rainfall & data.gov.in resources",
@@ -126,7 +126,7 @@
       "best_for": "Already-aggregated official tables when you don't want NetCDF at all",
       "caveats": "Resource freshness varies wildly by publisher (see sister repo); 403s from some networks are common.",
       "status": "http-200",
-      "last_checked": "2026-12-21"
+      "last_checked": "2026-12-28"
     }
   ]
 }
